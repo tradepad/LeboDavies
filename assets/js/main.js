@@ -106,3 +106,21 @@ if (box && links.length) {
 document.querySelectorAll("[data-year]").forEach((el) => {
   el.textContent = new Date().getFullYear();
 });
+
+// Live crypto prices on the Ventures page (the strip stays hidden if prices can't load)
+const ticker = document.querySelector("[data-ticker]");
+
+if (ticker) {
+  const ids = { bitcoin: "btc", ethereum: "eth", solana: "sol" };
+  const fmt = new Intl.NumberFormat("en-US", { style: "currency", currency: "USD", maximumFractionDigits: 0 });
+  fetch("https://api.coingecko.com/api/v3/simple/price?ids=bitcoin,ethereum,solana&vs_currencies=usd")
+    .then((r) => (r.ok ? r.json() : Promise.reject()))
+    .then((data) => {
+      Object.entries(ids).forEach(([id, key]) => {
+        const el = ticker.querySelector(`[data-coin="${key}"]`);
+        if (el && data[id]) el.textContent = fmt.format(data[id].usd);
+      });
+      ticker.hidden = false;
+    })
+    .catch(() => {});
+}

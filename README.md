@@ -4,11 +4,12 @@ The website for **https://lebodavies.com**, rebuilt from the old Wix site as pla
 
 ## Files
 
-- `index.html`: the home page (Story, What she does, Businesses, Gallery, Moments)
-- `entrepreneur/index.html`: the Businesses page at `/entrepreneur/`, with one section per business
+- `index.html`: the home page (Story, What she does, Ventures, Gallery, Moments)
+- `ventures/index.html`: the Ventures page at `/ventures/`, a timeline with one chapter per venture
+- `entrepreneur/index.html`: redirects the old `/entrepreneur/` address to `/ventures/`
 - `404.html`: shown for any address that doesn't exist
 - `assets/css/style.css`: all styling
-- `assets/js/main.js`: mobile menu, header, scroll animations and the gallery photo viewer
+- `assets/js/main.js`: mobile menu, header, scroll animations, the gallery photo viewer and the live crypto prices on the Ventures page (from CoinGecko; hidden if they can't load)
 - `assets/img/`: photos (WebP), logo and icons
 - `assets/video/`: videos
 - `CNAME`: the custom domain (`lebodavies.com`)
@@ -24,7 +25,7 @@ DNS is at Porkbun: four A records point to `185.199.108–111.153`, and `www` is
 
 Resize new photos to about 1600 px on the long side and save them as WebP (for example with squoosh.app). Put them in `assets/img/`, then copy one of the `<a>…</a>` lines in the gallery in `index.html`.
 
-## Adding a business
+## Adding a venture
 
-1. In `entrepreneur/index.html`, copy the whole `<section class="venture" id="onlybrands">` … `</section>` block, paste it below the last one, and change the `id`, logo, name, tagline, text and images.
-2. In `index.html`, copy the `<a class="venture-card">` … `</a>` block in the Businesses section and point its link at `/entrepreneur/#<the new id>`.
+1. In `ventures/index.html`, copy a whole `<section class="chapter" …>` … `</section>` block, paste it in order, and change the `id`, label, logo, name, text and images. Use the class `past` for a closed venture, `now` for the current one and `next` for one in development; add `flip` to put the pictures on the left on desktop.
+2. Add a card for it to the `journey` row at the top of `ventures/index.html` and in the Ventures section of `index.html`, linking to `/ventures/#<the new id>`.
