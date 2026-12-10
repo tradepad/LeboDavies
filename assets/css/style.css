@@ -1349,3 +1349,27 @@ p {
     transition: none;
   }
 }
+
+/* Explainer video in a chapter */
+.venture-video {
+  margin: 40px 0 0;
+  max-width: 300px;
+}
+
+.venture-video video {
+  display: block;
+  width: 100%;
+  height: auto;
+  aspect-ratio: 9 / 16;
+  border-radius: 22px;
+  border: 1px solid var(--line);
+  background: #00303F;
+}
+
+.venture-video figcaption {
+  margin-top: 12px;
+  font-size: 12px;
+  letter-spacing: 2px;
+  text-transform: uppercase;
+  color: var(--muted, #8a8579);
+}
