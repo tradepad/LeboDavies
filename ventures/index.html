@@ -225,41 +225,39 @@
             <svg viewBox="0 0 520 520">
               <defs>
                 <radialGradient id="candle" cx="50%" cy="50%" r="50%">
-                  <stop offset="0%" stop-color="#c9a96e" stop-opacity="0.4"/>
+                  <stop offset="0%" stop-color="#c9a96e" stop-opacity="0.38"/>
                   <stop offset="100%" stop-color="#c9a96e" stop-opacity="0"/>
+                </radialGradient>
+                <radialGradient id="flame-halo" cx="50%" cy="50%" r="50%">
+                  <stop offset="0%" stop-color="#f3dca5" stop-opacity="0.55"/>
+                  <stop offset="100%" stop-color="#f3dca5" stop-opacity="0"/>
                 </radialGradient>
                 <linearGradient id="gold-table" x1="0" y1="0" x2="1" y2="1">
                   <stop offset="0%" stop-color="#f3dca5"/>
                   <stop offset="100%" stop-color="#a8823f"/>
                 </linearGradient>
               </defs>
-              <!-- A long table seen from above, eight places set -->
-              <circle class="glow" cx="260" cy="260" r="230" fill="url(#candle)"/>
-              <rect x="150" y="70" width="220" height="380" rx="26" fill="#0d0b07" stroke="url(#gold-table)" stroke-width="2"/>
-              <rect x="176" y="96" width="168" height="328" rx="14" fill="none" stroke="#c9a96e" stroke-opacity="0.2" stroke-dasharray="2 8"/>
-              <g fill="none" stroke="url(#gold-table)" stroke-width="1.5">
-                <circle cx="200" cy="130" r="22"/><circle cx="200" cy="130" r="13" stroke-opacity="0.5"/>
-                <circle cx="200" cy="220" r="22"/><circle cx="200" cy="220" r="13" stroke-opacity="0.5"/>
-                <circle cx="200" cy="300" r="22"/><circle cx="200" cy="300" r="13" stroke-opacity="0.5"/>
-                <circle cx="200" cy="390" r="22"/><circle cx="200" cy="390" r="13" stroke-opacity="0.5"/>
-                <circle cx="320" cy="130" r="22"/><circle cx="320" cy="130" r="13" stroke-opacity="0.5"/>
-                <circle cx="320" cy="220" r="22"/><circle cx="320" cy="220" r="13" stroke-opacity="0.5"/>
-                <circle cx="320" cy="300" r="22"/><circle cx="320" cy="300" r="13" stroke-opacity="0.5"/>
-                <circle cx="320" cy="390" r="22"/><circle cx="320" cy="390" r="13" stroke-opacity="0.5"/>
-              </g>
-              <!-- Chairs -->
-              <g fill="none" stroke="#5a4d33" stroke-width="1.5">
-                <rect x="112" y="112" width="22" height="36" rx="8"/><rect x="112" y="202" width="22" height="36" rx="8"/>
-                <rect x="112" y="282" width="22" height="36" rx="8"/><rect x="112" y="372" width="22" height="36" rx="8"/>
-                <rect x="386" y="112" width="22" height="36" rx="8"/><rect x="386" y="202" width="22" height="36" rx="8"/>
-                <rect x="386" y="282" width="22" height="36" rx="8"/><rect x="386" y="372" width="22" height="36" rx="8"/>
-              </g>
-              <!-- Candles down the middle -->
-              <g fill="url(#gold-table)">
-                <circle class="flame" cx="260" cy="175" r="5"/>
-                <circle class="flame" cx="260" cy="260" r="6"/>
-                <circle class="flame" cx="260" cy="345" r="5"/>
-              </g>
+              <circle class="glow" cx="260" cy="260" r="240" fill="url(#candle)"/>
+              <g class="guest " style="animation-delay:0.2s"><ellipse cx="118" cy="120" rx="13" ry="25" fill="#14110b" stroke="#8a744b" stroke-width="1.2"/><circle cx="130" cy="120" r="10" fill="url(#gold-table)" fill-opacity="0.85"/></g>
+              <g class="guest " style="animation-delay:0.45s"><ellipse cx="118" cy="210" rx="13" ry="25" fill="#14110b" stroke="#8a744b" stroke-width="1.2"/><circle cx="130" cy="210" r="10" fill="url(#gold-table)" fill-opacity="0.85"/></g>
+              <rect class="chair " x="109" y="290" width="22" height="40" rx="9" fill="none" stroke="#5a4d33" stroke-width="1.5" stroke-dasharray="3 4"/>
+              <g class="guest " style="animation-delay:0.7s"><ellipse cx="118" cy="400" rx="13" ry="25" fill="#14110b" stroke="#8a744b" stroke-width="1.2"/><circle cx="130" cy="400" r="10" fill="url(#gold-table)" fill-opacity="0.85"/></g>
+              <g class="guest " style="animation-delay:0.95s"><ellipse cx="402" cy="120" rx="13" ry="25" fill="#14110b" stroke="#8a744b" stroke-width="1.2"/><circle cx="390" cy="120" r="10" fill="url(#gold-table)" fill-opacity="0.85"/></g>
+              <circle class="your-seat" cx="396" cy="210" r="24" fill="url(#flame-halo)"/>
+              <rect class="chair chair--yours" x="385" y="190" width="22" height="40" rx="9" fill="none" stroke="#5a4d33" stroke-width="1.5" stroke-dasharray="3 4"/>
+              <text x="396" y="252" text-anchor="middle" font-size="9" letter-spacing="2.5" fill="#c9a96e" font-family="Jost, Arial, sans-serif">YOUR SEAT</text>
+              <g class="guest " style="animation-delay:1.2s"><ellipse cx="402" cy="310" rx="13" ry="25" fill="#14110b" stroke="#8a744b" stroke-width="1.2"/><circle cx="390" cy="310" r="10" fill="url(#gold-table)" fill-opacity="0.85"/></g>
+              <g class="guest " style="animation-delay:1.45s"><ellipse cx="402" cy="400" rx="13" ry="25" fill="#14110b" stroke="#8a744b" stroke-width="1.2"/><circle cx="390" cy="400" r="10" fill="url(#gold-table)" fill-opacity="0.85"/></g>
+              <rect x="160" y="62" width="200" height="396" rx="30" fill="#0d0b07" stroke="url(#gold-table)" stroke-width="2"/>
+              <rect x="238" y="82" width="44" height="356" rx="10" fill="#c9a96e" fill-opacity="0.07"/>
+              <path d="M260 92 C 248 128, 272 158, 260 194 S 248 258, 260 294 S 272 360, 260 428" fill="none" stroke="#8a744b" stroke-width="1.2"/>
+              <g fill="#c9a96e" fill-opacity="0.55"><ellipse cx="256.8" cy="100" rx="6" ry="2.6" transform="rotate(-40 256.8 100)"/><ellipse cx="269.8" cy="115" rx="6" ry="2.6" transform="rotate(40 269.8 115)"/><ellipse cx="262.0" cy="130" rx="6" ry="2.6" transform="rotate(-40 262.0 130)"/><ellipse cx="270.8" cy="175" rx="6" ry="2.6" transform="rotate(40 270.8 175)"/><ellipse cx="258.1" cy="190" rx="6" ry="2.6" transform="rotate(-40 258.1 190)"/><ellipse cx="264.8" cy="205" rx="6" ry="2.6" transform="rotate(40 264.8 205)"/><ellipse cx="251.5" cy="220" rx="6" ry="2.6" transform="rotate(-40 251.5 220)"/><ellipse cx="258.9" cy="235" rx="6" ry="2.6" transform="rotate(40 258.9 235)"/><ellipse cx="248.2" cy="280" rx="6" ry="2.6" transform="rotate(-40 248.2 280)"/><ellipse cx="260.6" cy="295" rx="6" ry="2.6" transform="rotate(40 260.6 295)"/><ellipse cx="253.7" cy="310" rx="6" ry="2.6" transform="rotate(-40 253.7 310)"/><ellipse cx="267.0" cy="325" rx="6" ry="2.6" transform="rotate(40 267.0 325)"/><ellipse cx="260.0" cy="340" rx="6" ry="2.6" transform="rotate(-40 260.0 340)"/><ellipse cx="260.7" cy="400" rx="6" ry="2.6" transform="rotate(-40 260.7 400)"/><ellipse cx="267.9" cy="415" rx="6" ry="2.6" transform="rotate(40 267.9 415)"/></g>
+              <g fill="none" stroke="url(#gold-table)" stroke-width="1.4" stroke-linecap="round"><circle cx="200" cy="120" r="20"/><circle cx="200" cy="120" r="12" stroke-opacity="0.5"/><path d="M171 105 v30 M168 105 v8 M174 105 v8" stroke-opacity="0.7"/><path d="M229 105 v30" stroke-opacity="0.7"/><circle cx="224" cy="93" r="5" stroke-opacity="0.6"/><circle cx="200" cy="210" r="20"/><circle cx="200" cy="210" r="12" stroke-opacity="0.5"/><path d="M171 195 v30 M168 195 v8 M174 195 v8" stroke-opacity="0.7"/><path d="M229 195 v30" stroke-opacity="0.7"/><circle cx="224" cy="183" r="5" stroke-opacity="0.6"/><circle cx="200" cy="310" r="20"/><circle cx="200" cy="310" r="12" stroke-opacity="0.5"/><path d="M171 295 v30 M168 295 v8 M174 295 v8" stroke-opacity="0.7"/><path d="M229 295 v30" stroke-opacity="0.7"/><circle cx="224" cy="283" r="5" stroke-opacity="0.6"/><circle cx="200" cy="400" r="20"/><circle cx="200" cy="400" r="12" stroke-opacity="0.5"/><path d="M171 385 v30 M168 385 v8 M174 385 v8" stroke-opacity="0.7"/><path d="M229 385 v30" stroke-opacity="0.7"/><circle cx="224" cy="373" r="5" stroke-opacity="0.6"/><circle cx="320" cy="120" r="20"/><circle cx="320" cy="120" r="12" stroke-opacity="0.5"/><path d="M291 105 v30 M288 105 v8 M294 105 v8" stroke-opacity="0.7"/><path d="M349 105 v30" stroke-opacity="0.7"/><circle cx="296" cy="93" r="5" stroke-opacity="0.6"/><circle cx="320" cy="210" r="20"/><circle cx="320" cy="210" r="12" stroke-opacity="0.5"/><path d="M291 195 v30 M288 195 v8 M294 195 v8" stroke-opacity="0.7"/><path d="M349 195 v30" stroke-opacity="0.7"/><circle cx="296" cy="183" r="5" stroke-opacity="0.6"/><circle cx="320" cy="310" r="20"/><circle cx="320" cy="310" r="12" stroke-opacity="0.5"/><path d="M291 295 v30 M288 295 v8 M294 295 v8" stroke-opacity="0.7"/><path d="M349 295 v30" stroke-opacity="0.7"/><circle cx="296" cy="283" r="5" stroke-opacity="0.6"/><circle cx="320" cy="400" r="20"/><circle cx="320" cy="400" r="12" stroke-opacity="0.5"/><path d="M291 385 v30 M288 385 v8 M294 385 v8" stroke-opacity="0.7"/><path d="M349 385 v30" stroke-opacity="0.7"/><circle cx="296" cy="373" r="5" stroke-opacity="0.6"/></g>
+              <g class="candle" style="animation-delay:0.0s"><circle cx="260" cy="150" r="22" fill="url(#flame-halo)"/><circle cx="260" cy="150" r="8" fill="#0d0b07" stroke="#a8823f" stroke-width="1.2"/><path class="flame" d="M260 141 C 264 146, 264 151, 260 153 C 256 151, 256 146, 260 141 Z" fill="url(#gold-table)"/></g>
+              <g class="candle" style="animation-delay:0.7s"><circle cx="260" cy="260" r="22" fill="url(#flame-halo)"/><circle cx="260" cy="260" r="8" fill="#0d0b07" stroke="#a8823f" stroke-width="1.2"/><path class="flame" d="M260 251 C 264 256, 264 261, 260 263 C 256 261, 256 256, 260 251 Z" fill="url(#gold-table)"/></g>
+              <g class="candle" style="animation-delay:1.4s"><circle cx="260" cy="370" r="22" fill="url(#flame-halo)"/><circle cx="260" cy="370" r="8" fill="#0d0b07" stroke="#a8823f" stroke-width="1.2"/><path class="flame" d="M260 361 C 264 366, 264 371, 260 373 C 256 371, 256 366, 260 361 Z" fill="url(#gold-table)"/></g>
+              <path class="bond" d="M126 424 C 140 506, 380 506, 394 424" fill="none" stroke="#c9a96e" stroke-width="1.5" stroke-dasharray="2 7" stroke-linecap="round"/>
+              <g class="rings"><circle cx="253" cy="488" r="9" fill="none" stroke="#f4f1ec" stroke-width="2"/><circle cx="267" cy="488" r="9" fill="none" stroke="#c9a96e" stroke-width="2"/></g>
             </svg>
           </div>
         </div>

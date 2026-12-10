@@ -902,16 +902,67 @@ p {
   animation: glow 5s ease-in-out infinite alternate;
 }
 
+/* The guests take their seats one by one */
+.table-art .guest {
+  animation: seat-in 0.9s var(--ease) both;
+}
+
+@keyframes seat-in {
+  from {
+    opacity: 0;
+    transform: translateY(6px);
+  }
+}
+
+/* Candles flicker, each in its own time */
+.table-art .candle {
+  animation: flicker 2.6s ease-in-out infinite alternate;
+}
+
 .table-art .flame {
+  transform-box: fill-box;
+  transform-origin: 50% 100%;
+  animation: flame 1.3s ease-in-out infinite alternate;
+}
+
+@keyframes flicker {
+  50% {
+    opacity: 0.7;
+  }
+}
+
+@keyframes flame {
+  to {
+    transform: scale(0.82, 1.12);
+  }
+}
+
+/* An empty seat, kept for you */
+.table-art .your-seat {
   animation: pulse 2.4s ease-in-out infinite;
 }
 
-.table-art .flame:nth-child(2) {
-  animation-delay: 0.8s;
+.table-art .chair--yours {
+  stroke: var(--accent);
 }
 
-.table-art .flame:nth-child(3) {
-  animation-delay: 1.6s;
+/* After the lunch, two women choose to meet again */
+.table-art .bond {
+  animation: bond 2.4s ease-out 2.4s both;
+}
+
+.table-art .rings {
+  animation: seat-in 0.9s var(--ease) 4.4s both;
+}
+
+@keyframes bond {
+  from {
+    stroke-dashoffset: 300;
+    opacity: 0;
+  }
+  20% {
+    opacity: 1;
+  }
 }
 
 @keyframes glow {
@@ -1046,7 +1097,12 @@ p {
   .chart-line,
   .ticker .pulse,
   .table-art .glow,
-  .table-art .flame {
+  .table-art .guest,
+  .table-art .candle,
+  .table-art .flame,
+  .table-art .your-seat,
+  .table-art .bond,
+  .table-art .rings {
     animation: none;
   }
 
