@@ -825,6 +825,50 @@ p {
 }
 
 /* PiRate extras */
+.venture-film {
+  margin-top: 72px;
+  margin-bottom: 0;
+  padding-left: 56px;
+  position: relative;
+  z-index: 2;
+}
+
+@media (min-width: 900px) {
+  .venture-film {
+    max-width: 1000px;
+    margin-top: 110px;
+    padding-left: 16px;
+  }
+}
+
+.venture-film-frame {
+  aspect-ratio: 16 / 9;
+  border: 1px solid var(--line);
+  background: #0e1116;
+  overflow: hidden;
+  box-shadow: 0 30px 80px rgba(0, 0, 0, 0.6), 0 0 90px rgba(242, 193, 78, 0.12);
+}
+
+.venture-film-frame video {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  background: #0e1116;
+}
+
+.venture-film figcaption {
+  color: var(--muted);
+  font-size: 0.95rem;
+  text-align: center;
+  background: var(--bg);
+  padding: 2px 0 14px;
+}
+
+.venture-film .film-meta {
+  display: block;
+}
+
 .highlights {
   list-style: none;
   padding: 0;
