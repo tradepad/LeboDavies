@@ -1374,6 +1374,14 @@ p {
   gap: 14px;
 }
 
+@media (min-width: 900px) {
+  .btn-row .btn {
+    padding-left: 26px;
+    padding-right: 26px;
+    letter-spacing: 0.25em;
+  }
+}
+
 .btn-gold {
   border-color: var(--accent);
   color: var(--accent);
