@@ -1777,5 +1777,6 @@ p {
 
 .caption-box p {
   margin: 0 0 18px;
+  white-space: pre-line;
   color: var(--ink);
 }
