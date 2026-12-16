@@ -124,3 +124,20 @@ if (ticker) {
     })
     .catch(() => {});
 }
+
+// PiRate in a minute: scene cards jump the film to their moment and play it
+const film = document.getElementById("pirate-film");
+
+if (film) {
+  document.querySelectorAll("[data-seek]").forEach((card) =>
+    card.addEventListener("click", () => {
+      const go = () => {
+        film.currentTime = Number(card.dataset.seek);
+        film.play().catch(() => {});
+      };
+      if (film.readyState >= 1) go();
+      else film.addEventListener("loadedmetadata", go, { once: true });
+      film.scrollIntoView({ behavior: "smooth", block: "center" });
+    })
+  );
+}
