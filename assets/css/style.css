@@ -899,6 +899,24 @@ p {
   fill: var(--ink);
 }
 
+a.badge {
+  color: inherit;
+  text-decoration: none;
+}
+
+.badge.live {
+  border-color: #f2c14e;
+  transition: background 0.2s;
+}
+
+.badge.live svg {
+  fill: #f2c14e;
+}
+
+.badge.live:hover {
+  background: #1a1a1a;
+}
+
 /* Chapter 4: Lebo’s Table */
 .table-art {
   position: relative;
