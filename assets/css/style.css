@@ -1798,3 +1798,28 @@ a.badge {
   white-space: pre-line;
   color: var(--ink);
 }
+
+.caption-box p {
+  overflow-wrap: anywhere;
+}
+
+/* PiRate: links to the guide, support and help pages */
+.help-links {
+  justify-content: center;
+}
+
+.feature-film + .help-links {
+  margin-top: -56px;
+  padding-bottom: 100px;
+}
+
+.store-line {
+  margin: 44px auto 28px;
+}
+
+@media (max-width: 599px) {
+  .help-links .btn {
+    width: 100%;
+    text-align: center;
+  }
+}
