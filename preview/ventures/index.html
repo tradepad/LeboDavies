@@ -13,8 +13,83 @@
   <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bodoni+Moda:ital,opsz,wght@0,6..96,400;1,6..96,400&family=Jost:wght@300;400&display=swap">
   <link rel="stylesheet" href="/assets/css/style.css?v=20261223a">
   <style>
-    /* Until launch day this one rule of the new page isn't in the live style sheet. */
-    .venture-media { display: grid; gap: 44px; }
+    /* Until launch day these rules of the new page aren't in the live style sheet. */
+    .venture-film-frame { position: relative; }
+    .venture-film {
+      margin: 0;
+    }
+
+    .venture-film figcaption {
+      margin-top: 16px;
+      text-align: center;
+      color: var(--muted);
+      font-size: 0.95rem;
+    }
+
+    /* Wider than its half of the page: nearer the line, and out into the margin on big screens. */
+    @media (min-width: 900px) {
+      .venture-film {
+        margin-right: -40px;
+        margin-left: clamp(-140px, calc((1320px - 100vw) / 2), 0px);
+      }
+    }
+
+    .film-play {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      padding: 0;
+      border: 0;
+      background: none;
+      cursor: pointer;
+    }
+
+    .film-play[hidden] {
+      display: none;
+    }
+
+    .film-play svg {
+      position: absolute;
+      left: 5%;
+      bottom: 8%;
+      width: clamp(52px, 5vw, 72px);
+      height: auto;
+      border-radius: 50%;
+      background: var(--accent);
+      fill: #070707;
+      box-shadow: 0 6px 24px rgba(0, 0, 0, 0.5);
+      transition: transform 0.2s;
+    }
+
+    .film-play:hover svg {
+      transform: scale(1.08);
+    }
+
+    .film-play:focus-visible {
+      outline: 2px solid var(--accent);
+      outline-offset: -4px;
+    }
+
+    .venture-link {
+      display: inline-block;
+      padding: 4px 0;
+      color: var(--accent);
+      text-decoration: none;
+    }
+
+    .venture-link small {
+      display: block;
+      margin-top: 2px;
+      color: var(--muted);
+      font-size: 0.8rem;
+    }
+
+    .venture-link:hover span,
+    .venture-link:active span,
+    .venture-link:focus-visible span {
+      text-decoration: underline;
+      text-underline-offset: 4px;
+    }
     /* The note at the top is only on this preview. */
     .preview-note { max-width: 640px; margin: 0 auto 44px; padding: 18px 22px; border: 1px dashed #5a4d33; font-size: 0.95rem; color: var(--muted); }
     .preview-note p { margin: 0; }
@@ -106,6 +181,14 @@
       <section class="chapter now flip" id="pirate">
         <span class="dot"></span>
         <div class="wrap chapter-grid">
+          <figure class="venture-film reveal">
+            <!-- The film itself lives on piratecurrency.com, the home of every PiRate video. -->
+            <div class="venture-film-frame">
+              <video src="https://piratecurrency.com/assets/video/pirate-film.mp4" poster="https://piratecurrency.com/assets/img/pirate-film-poster.jpg" controls playsinline preload="none" width="1920" height="1080" aria-label="PiRate in a minute, 65 seconds"></video>
+              <button class="film-play" type="button" aria-label="Play PiRate in a minute" hidden><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9.5 7.2v9.6l7.8-4.8z"/></svg></button>
+            </div>
+            <figcaption>PiRate in a minute · 1:05</figcaption>
+          </figure>
           <div class="chapter-text reveal">
             <span class="chapter-label">Chapter two · 2026 · Now</span>
             <div class="brandline">
@@ -130,16 +213,7 @@
                 <div><span>Get it on</span><b>Google Play</b></div>
               </a>
             </div>
-            <a class="btn btn-gold btn-shine" href="https://piratecurrency.com/help.html?look=dark" target="_blank" rel="noopener">Visit PiRate</a>
-          </div>
-          <div class="venture-media">
-            <!-- The film itself lives on piratecurrency.com, the home of every PiRate video. -->
-            <div class="venture-film-frame reveal"><video src="https://piratecurrency.com/assets/video/pirate-film.mp4" poster="https://piratecurrency.com/assets/img/pirate-film-poster.jpg" controls playsinline preload="none" width="1920" height="1080" aria-label="PiRate in a minute, 65 seconds"></video></div>
-            <div class="phones reveal">
-              <div class="phone"><img src="/assets/img/pirate-convert.webp" width="540" height="960" alt="PiRate app converting currencies" loading="lazy" decoding="async"></div>
-              <div class="phone"><img src="/assets/img/pirate-pirates.webp" width="540" height="960" alt="PiRate app comparing what banks charge" loading="lazy" decoding="async"></div>
-              <div class="phone"><img src="/assets/img/pirate-rates.webp" width="540" height="960" alt="PiRate app showing exchange rate history" loading="lazy" decoding="async"></div>
-            </div>
+            <a class="venture-link" href="https://piratecurrency.com/help.html?look=dark" target="_blank" rel="noopener"><span>See how it works →</span><small>piratecurrency.com</small></a>
           </div>
         </div>
       </section>
@@ -311,5 +385,19 @@
   </footer>
 
   <script src="/assets/js/main.js?v=20261216d"></script>
+<script>
+// The film's own play button; the player's controls come once it's playing
+document.querySelectorAll(".film-play").forEach((button) => {
+  const film = button.parentElement.querySelector("video");
+  film.controls = false;
+  button.hidden = false;
+  button.addEventListener("click", () => {
+    button.hidden = true;
+    film.controls = true;
+    film.focus();
+    film.play();
+  });
+});
+</script>
 </body>
 </html>
