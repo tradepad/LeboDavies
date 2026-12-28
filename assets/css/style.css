@@ -839,7 +839,8 @@ p {
 }
 
 .venture-film figcaption {
-  margin-top: 16px;
+  margin-top: 8px;
+  line-height: 1.4;
   text-align: center;
   color: var(--muted);
   font-size: 0.95rem;
@@ -887,6 +888,41 @@ p {
 .film-play:focus-visible {
   outline: 2px solid var(--accent);
   outline-offset: -4px;
+}
+
+/* On a phone PiRate's two store badges share one row, however narrow it is. */
+@media (max-width: 560px) {
+  #pirate .badges {
+    flex-wrap: nowrap;
+    gap: 10px;
+  }
+
+  #pirate .badge {
+    flex: 1 1 0;
+    min-width: 0;
+    gap: 8px;
+    padding-left: 10px;
+    padding-right: 10px;
+    white-space: nowrap;
+  }
+
+  #pirate .badge svg {
+    flex: none;
+  }
+
+  #pirate .badge span {
+    letter-spacing: 0.08em;
+  }
+}
+
+@media (max-width: 350px) {
+  #pirate .badge svg {
+    width: 16px;
+  }
+
+  #pirate .badge b {
+    font-size: 0.85rem;
+  }
 }
 
 .venture-link {
