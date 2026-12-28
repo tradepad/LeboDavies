@@ -6,8 +6,7 @@ The website for **https://lebodavies.com**, rebuilt from the old Wix site as pla
 
 - `index.html`: the home page (Story, What she does, Ventures, Gallery, Moments)
 - `table-manners/index.html`: Table manners, the Lebo’s Table how-it-works films (one `<article class="film">` per film; a film not yet made has the class `soon`)
-- `pirate-film/index.html`: PiRate in a minute, the PiRate promo film with scene cards that jump to each moment (each card's `data-seek` is its start time in seconds)
-- `pirate-launch/index.html`: the PiRate launch kit, short videos with Share, WhatsApp, Download and Copy link buttons (one `<article class="film share-card">` per video; `data-text` is the message shared with it; a video not yet made can use the class `soon`, as on Table manners)
+- `pirate-film/index.html`, `pirate-launch/index.html`: redirect the old PiRate film and launch kit addresses to piratecurrency.com, where every PiRate video now lives
 - `ventures/index.html`: the Ventures page at `/ventures/`, a timeline with one chapter per venture
 - `entrepreneur/index.html`: redirects the old `/entrepreneur/` address to `/ventures/`
 - `404.html`: shown for any address that doesn't exist
