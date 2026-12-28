@@ -124,3 +124,16 @@ if (ticker) {
     })
     .catch(() => {});
 }
+
+// The film's own play button; the player's controls come once it's playing
+document.querySelectorAll(".film-play").forEach((button) => {
+  const film = button.parentElement.querySelector("video");
+  film.controls = false;
+  button.hidden = false;
+  button.addEventListener("click", () => {
+    button.hidden = true;
+    film.controls = true;
+    film.focus();
+    film.play();
+  });
+});

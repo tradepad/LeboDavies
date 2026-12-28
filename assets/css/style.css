@@ -826,6 +826,7 @@ p {
 
 /* PiRate extras */
 .venture-film-frame {
+  position: relative;
   aspect-ratio: 16 / 9;
   border: 1px solid var(--line);
   background: #0e1116;
@@ -833,9 +834,80 @@ p {
   box-shadow: 0 30px 80px rgba(0, 0, 0, 0.6), 0 0 90px rgba(242, 193, 78, 0.12);
 }
 
-.venture-media {
-  display: grid;
-  gap: 44px;
+.venture-film {
+  margin: 0;
+}
+
+.venture-film figcaption {
+  margin-top: 16px;
+  text-align: center;
+  color: var(--muted);
+  font-size: 0.95rem;
+}
+
+/* Wider than its half of the page: nearer the line, and out into the margin on big screens. */
+@media (min-width: 900px) {
+  .venture-film {
+    margin-right: -40px;
+    margin-left: clamp(-140px, calc((1320px - 100vw) / 2), 0px);
+  }
+}
+
+.film-play {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  padding: 0;
+  border: 0;
+  background: none;
+  cursor: pointer;
+}
+
+.film-play[hidden] {
+  display: none;
+}
+
+.film-play svg {
+  position: absolute;
+  left: 5%;
+  bottom: 8%;
+  width: clamp(52px, 5vw, 72px);
+  height: auto;
+  border-radius: 50%;
+  background: var(--accent);
+  fill: #070707;
+  box-shadow: 0 6px 24px rgba(0, 0, 0, 0.5);
+  transition: transform 0.2s;
+}
+
+.film-play:hover svg {
+  transform: scale(1.08);
+}
+
+.film-play:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: -4px;
+}
+
+.venture-link {
+  display: inline-block;
+  padding: 4px 0;
+  color: var(--accent);
+  text-decoration: none;
+}
+
+.venture-link small {
+  display: block;
+  margin-top: 2px;
+  color: var(--muted);
+  font-size: 0.8rem;
+}
+
+.venture-link:hover span,
+.venture-link:active span,
+.venture-link:focus-visible span {
+  text-decoration: underline;
+  text-underline-offset: 4px;
 }
 
 .venture-film-frame video {
