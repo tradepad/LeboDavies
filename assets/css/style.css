@@ -1076,6 +1076,25 @@ a.badge {
   animation-delay: 1.6s;
 }
 
+.shield-art .twinkle {
+  transform-box: fill-box;
+  transform-origin: center;
+  animation: twinkle 3.3s ease-in-out infinite;
+}
+
+.shield-art .shield {
+  animation: shield-breathe 4s ease-in-out infinite alternate;
+}
+
+@keyframes twinkle {
+  0%, 100% { opacity: 0.15; transform: scale(0.6); }
+  50% { opacity: 1; transform: scale(1); }
+}
+
+@keyframes shield-breathe {
+  to { filter: brightness(1.18); }
+}
+
 @keyframes signal {
   to {
     stroke-dashoffset: 20;
@@ -1221,7 +1240,9 @@ a.badge {
   .shield-art .circle-ring,
   .shield-art .guardian,
   .shield-art .signal,
-  .shield-art .pulse-ring {
+  .shield-art .pulse-ring,
+  .shield-art .twinkle,
+  .shield-art .shield {
     animation: none;
   }
 
