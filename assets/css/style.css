@@ -538,8 +538,20 @@ p {
 
 @media (min-width: 900px) {
   .journey {
-    grid-template-columns: repeat(4, 1fr);
+    grid-template-columns: repeat(5, 1fr);
     gap: 0;
+  }
+
+  .journey .step {
+    padding: 26px 20px 30px;
+  }
+
+  .journey .step h3 {
+    font-size: 1.45rem;
+  }
+
+  .journey .tag {
+    margin-left: 6px;
   }
 }
 
@@ -1013,6 +1025,67 @@ a.badge {
   margin: 26px 0 20px;
 }
 
+/* Sisi Shield: her circle, told within seconds */
+.shield-art {
+  position: relative;
+  aspect-ratio: 1;
+  max-width: 520px;
+  width: 100%;
+  margin: 0 auto;
+}
+
+.shield-art svg {
+  width: 100%;
+  height: 100%;
+  overflow: visible;
+}
+
+.shield-art .glow {
+  animation: glow 5s ease-in-out infinite alternate;
+}
+
+.shield-art .circle-ring {
+  transform-box: fill-box;
+  transform-origin: center;
+  animation: spin 90s linear infinite;
+}
+
+.shield-art .guardian {
+  animation: seat-in 0.9s var(--ease) both;
+}
+
+.shield-art .signal {
+  stroke-dasharray: 3 7;
+  animation: signal 1.6s linear infinite;
+}
+
+.shield-art .pulse-ring {
+  transform-box: fill-box;
+  transform-origin: center;
+  animation: ring 3.2s ease-out infinite;
+}
+
+.shield-art .pulse-ring.late {
+  animation-delay: 1.6s;
+}
+
+@keyframes signal {
+  to {
+    stroke-dashoffset: 20;
+  }
+}
+
+@keyframes ring {
+  from {
+    transform: scale(1);
+    opacity: 0.8;
+  }
+  to {
+    transform: scale(3.2);
+    opacity: 0;
+  }
+}
+
 /* Chapter 3: crypto */
 .crypto-art {
   position: relative;
@@ -1136,7 +1209,12 @@ a.badge {
   .table-art .flame,
   .table-art .your-seat,
   .table-art .bond,
-  .table-art .rings {
+  .table-art .rings,
+  .shield-art .glow,
+  .shield-art .circle-ring,
+  .shield-art .guardian,
+  .shield-art .signal,
+  .shield-art .pulse-ring {
     animation: none;
   }
 
