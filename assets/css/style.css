@@ -1575,7 +1575,10 @@ a.badge {
 /* Table manners: Lebo's own clips above the films */
 .her-words .center { padding-top: 10px; }
 .her-words h2 { font-size: clamp(1.8rem, 4vw, 2.6rem); margin-top: 10px; }
-.films.films-two { grid-template-columns: repeat(2, minmax(0, 1fr)); max-width: 760px; margin: 0 auto; padding-bottom: 70px; }
+.films.films-three { max-width: 1040px; margin: 0 auto; padding-bottom: 70px; }
+@media (max-width: 899px) {
+  .films-three .film:last-child { grid-column: 1 / -1; max-width: calc(50% - 10px); justify-self: center; }
+}
 
 .films-end {
   border-top: 1px solid var(--line);
